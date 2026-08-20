@@ -5,6 +5,7 @@ import '../../../app/config/app_routes.dart';
 import '../../../core/services/firebase_service.dart';
 import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/skeleton_loader.dart';
+import '../../../core/widgets/fast_language_selector.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/quiz_provider.dart';
 import '../../models/carousel_model.dart';
@@ -57,6 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
+          const FastLanguageSelector(),
           IconButton(
             icon: const Icon(Icons.settings_outlined),
             onPressed: () {
@@ -97,7 +99,40 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 14),
+
+            // AI Auto Test Generator Launcher Card
+            CustomCard(
+              onTap: () {
+                Navigator.pushNamed(context, AppRoutes.autoQuizGenerator);
+              },
+              backgroundColor: AppColors.primary.withOpacity(0.12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              child: const Row(
+                children: [
+                  Icon(Icons.auto_awesome, color: AppColors.primary, size: 24),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '⚡ Avto Test Generator (AI)',
+                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.primary),
+                        ),
+                        SizedBox(height: 2),
+                        Text(
+                          'Istalgan mavzuni yozing, generator darhol test yaratadi!',
+                          style: TextStyle(fontSize: 11, color: Colors.grey),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.primary),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
 
             // Carousel Section
             FutureBuilder<List<CarouselModel>>(

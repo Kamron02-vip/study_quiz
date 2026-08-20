@@ -53,10 +53,22 @@ class AdminDashboardScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             CustomCard(
+              onTap: () => Navigator.pushNamed(context, AppRoutes.autoQuizGenerator),
+              backgroundColor: AppColors.primary.withOpacity(0.12),
+              child: const ListTile(
+                leading: Icon(Icons.auto_awesome, color: AppColors.primary),
+                title: Text('⚡ Avto Test Generator (AI)'),
+                subtitle: Text('Mavzu nomidan avtomatik 5 ta savol yaratish'),
+                trailing: Icon(Icons.arrow_forward_ios, size: 16),
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            CustomCard(
               onTap: () => Navigator.pushNamed(context, AppRoutes.addQuiz),
               child: const ListTile(
                 leading: Icon(Icons.add_task, color: AppColors.primary),
-                title: Text('Yangi Test va Savol Qo\'shish'),
+                title: Text('Qo\'lda Test Qo\'shish'),
                 subtitle: Text('Savollar va variantlarni kiritish'),
                 trailing: Icon(Icons.arrow_forward_ios, size: 16),
               ),

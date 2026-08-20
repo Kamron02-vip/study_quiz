@@ -32,6 +32,7 @@ import '../features/screens/admin/admin_dashboard_screen.dart';
 import '../features/screens/admin/add_quiz_screen.dart';
 import '../features/screens/admin/manage_carousel_screen.dart';
 import '../features/screens/admin/manage_categories_screen.dart';
+import '../features/screens/admin/auto_quiz_generator_screen.dart';
 import '../features/models/news_model.dart';
 
 class StudyQuizApp extends StatelessWidget {
@@ -89,6 +90,7 @@ class StudyQuizApp extends StatelessWidget {
               AppRoutes.addQuiz: (context) => const AddQuizScreen(),
               AppRoutes.manageCarousel: (context) => const ManageCarouselScreen(),
               AppRoutes.manageCategories: (context) => const ManageCategoriesScreen(),
+              AppRoutes.autoQuizGenerator: (context) => const AutoQuizGeneratorScreen(),
             },
             onGenerateRoute: (settings) {
               if (settings.name == AppRoutes.newsDetail) {

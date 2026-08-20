@@ -19,4 +19,5 @@ class AppRoutes {
   static const String addQuiz = '/add-quiz';
   static const String manageCarousel = '/manage-carousel';
   static const String manageCategories = '/manage-categories';
+  static const String autoQuizGenerator = '/auto-quiz-generator';
 }
