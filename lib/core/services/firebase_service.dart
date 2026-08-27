@@ -4,11 +4,9 @@ import '../../features/models/question_model.dart';
 import '../../features/models/result_model.dart';
 import '../../features/models/news_model.dart';
 import '../../features/models/carousel_model.dart';
-import '../../features/models/user_model.dart';
 
 class FirebaseService {
   // In-memory / Mock storage to ensure zero downtime and offline functionality
-
 
   final List<CategoryModel> _categories = [
     CategoryModel(id: 'math', title: 'Matematika', iconName: 'calculate', imageUrl: 'https://images.unsplash.com/photo-1509228468518-180dd4864904'),

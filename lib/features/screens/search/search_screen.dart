@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../app/config/app_colors.dart';
 import '../../../app/config/app_routes.dart';
+import '../../../core/utils/localization_helper.dart';
 import '../../../core/widgets/custom_card.dart';
 import '../../providers/search_provider.dart';
 import '../../providers/quiz_provider.dart';
+import '../../providers/locale_provider.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -30,6 +32,7 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final searchProvider = context.watch<SearchProvider>();
+    context.watch<LocaleProvider>();
 
     return Scaffold(
       appBar: AppBar(
@@ -39,7 +42,7 @@ class _SearchScreenState extends State<SearchScreen> {
           textInputAction: TextInputAction.search,
           onSubmitted: _onSearchSubmitted,
           decoration: InputDecoration(
-            hintText: 'Test yoki fanni qidiring...',
+            hintText: LocalizationHelper.of(context, 'search_placeholder'),
             border: InputBorder.none,
             enabledBorder: InputBorder.none,
             focusedBorder: InputBorder.none,
@@ -60,15 +63,15 @@ class _SearchScreenState extends State<SearchScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Qidiruv tarixi',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  Text(
+                    LocalizationHelper.of(context, 'search'),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   TextButton(
                     onPressed: () {
                       searchProvider.clearHistory();
                     },
-                    child: const Text('Tozalash'),
+                    child: const Icon(Icons.clear_all, size: 20),
                   ),
                 ],
               ),
@@ -90,14 +93,14 @@ class _SearchScreenState extends State<SearchScreen> {
             // Results Section
             if (searchProvider.query.isNotEmpty) ...[
               Text(
-                'Natijalar: "${searchProvider.query}"',
+                '${LocalizationHelper.of(context, 'search')}: "${searchProvider.query}"',
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
 
               Expanded(
                 child: searchProvider.quizResults.isEmpty && searchProvider.categoryResults.isEmpty
-                    ? const Center(child: Text('Hech narsa topilmadi'))
+                    ? Center(child: Text(LocalizationHelper.of(context, 'no_results_found')))
                     : ListView(
                         children: [
                           ...searchProvider.categoryResults.map((cat) {
@@ -108,7 +111,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                 child: ListTile(
                                   leading: const Icon(Icons.category, color: AppColors.primary),
                                   title: Text(cat.title),
-                                  subtitle: const Text('Fan'),
+                                  subtitle: Text(LocalizationHelper.of(context, 'categories')),
                                   trailing: const Icon(Icons.arrow_forward_ios, size: 14),
                                 ),
                               ),
@@ -125,7 +128,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                 child: ListTile(
                                   leading: const Icon(Icons.quiz, color: AppColors.primary),
                                   title: Text(quiz.title),
-                                  subtitle: Text('${quiz.timerMinutes} min • ${quiz.questions.length} savol'),
+                                  subtitle: Text('${quiz.timerMinutes} min • ${quiz.questions.length} ${LocalizationHelper.of(context, 'question').toLowerCase()}'),
                                   trailing: const Icon(Icons.play_arrow, color: AppColors.primary),
                                 ),
                               ),

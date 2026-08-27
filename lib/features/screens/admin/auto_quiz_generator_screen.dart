@@ -44,11 +44,13 @@ class _AutoQuizGeneratorScreenState extends State<AutoQuizGeneratorScreen> {
         topic: topic,
         categoryId: 'math',
       );
-      setState(() {
-        _generatedQuiz = quiz;
-        _isGenerating = false;
-      });
-      NotificationService.showMessage(context, "⚡ Auto-Test muvaffaqiyatli yaratildi!");
+      if (mounted) {
+        setState(() {
+          _generatedQuiz = quiz;
+          _isGenerating = false;
+        });
+        NotificationService.showMessage(context, "⚡ Auto-Test muvaffaqiyatli yaratildi!");
+      }
     });
   }
 
@@ -132,7 +134,7 @@ class _AutoQuizGeneratorScreenState extends State<AutoQuizGeneratorScreen> {
                   ),
                   Chip(
                     label: Text('${_generatedQuiz!.questions.length} savol'),
-                    backgroundColor: AppColors.primary.withOpacity(0.1),
+                    backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                   ),
                 ],
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'config/app_themes.dart';
 import 'config/app_routes.dart';
@@ -11,6 +12,7 @@ import '../features/providers/auth_provider.dart';
 import '../features/providers/quiz_provider.dart';
 import '../features/providers/search_provider.dart';
 import '../features/providers/admin_provider.dart';
+import '../features/providers/comments_provider.dart';
 
 import '../features/screens/intro/splash_screen.dart';
 import '../features/screens/intro/intro_screen.dart';
@@ -28,6 +30,7 @@ import '../features/screens/news/news_screen.dart';
 import '../features/screens/news/news_detail_screen.dart';
 import '../features/screens/info/info_screen.dart';
 import '../features/screens/contact/contact_screen.dart';
+import '../features/screens/comments/comments_screen.dart';
 import '../features/screens/admin/admin_dashboard_screen.dart';
 import '../features/screens/admin/add_quiz_screen.dart';
 import '../features/screens/admin/manage_carousel_screen.dart';
@@ -50,6 +53,7 @@ class StudyQuizApp extends StatelessWidget {
         ChangeNotifierProvider<ThemeProvider>(create: (_) => ThemeProvider(prefs)),
         ChangeNotifierProvider<LocaleProvider>(create: (_) => LocaleProvider(prefs)),
         ChangeNotifierProvider<AuthProvider>(create: (_) => AuthProvider(prefs)),
+        ChangeNotifierProvider<CommentsProvider>(create: (_) => CommentsProvider(prefs)),
         ChangeNotifierProvider<QuizProvider>(
           create: (ctx) => QuizProvider(ctx.read<FirebaseService>()),
         ),
@@ -69,6 +73,16 @@ class StudyQuizApp extends StatelessWidget {
             darkTheme: AppThemes.darkTheme,
             themeMode: themeProvider.themeMode,
             locale: localeProvider.locale,
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: const [
+              Locale('uz'),
+              Locale('ru'),
+              Locale('en'),
+            ],
             initialRoute: AppRoutes.splash,
             routes: {
               AppRoutes.splash: (context) => const SplashScreen(),
@@ -86,6 +100,7 @@ class StudyQuizApp extends StatelessWidget {
               AppRoutes.news: (context) => const NewsScreen(),
               AppRoutes.info: (context) => const InfoScreen(),
               AppRoutes.contact: (context) => const ContactScreen(),
+              AppRoutes.comments: (context) => const CommentsScreen(),
               AppRoutes.adminDashboard: (context) => const AdminDashboardScreen(),
               AppRoutes.addQuiz: (context) => const AddQuizScreen(),
               AppRoutes.manageCarousel: (context) => const ManageCarouselScreen(),

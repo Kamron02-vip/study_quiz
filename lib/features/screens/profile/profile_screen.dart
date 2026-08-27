@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 import '../../../app/config/app_colors.dart';
 import '../../../app/config/app_routes.dart';
 import '../../../core/services/firebase_service.dart';
+import '../../../core/utils/localization_helper.dart';
 import '../../../core/widgets/custom_card.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/locale_provider.dart';
 import '../../models/result_model.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -14,11 +16,12 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final authProvider = context.watch<AuthProvider>();
     final firebaseService = context.watch<FirebaseService>();
+    context.watch<LocaleProvider>();
     final user = authProvider.currentUser;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profil'),
+        title: Text(LocalizationHelper.of(context, 'profile')),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
@@ -36,7 +39,7 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 46,
-                    backgroundColor: AppColors.primary.withOpacity(0.2),
+                    backgroundColor: AppColors.primary.withValues(alpha: 0.2),
                     child: Text(
                       user?.name.substring(0, 1).toUpperCase() ?? 'U',
                       style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: AppColors.primary),
@@ -57,7 +60,7 @@ class ProfileScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.purple.withOpacity(0.15),
+                        color: Colors.purple.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Text(
@@ -86,7 +89,7 @@ class ProfileScreen extends StatelessWidget {
                           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 2),
-                        const Text('Testlar Soni', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                        Text(LocalizationHelper.of(context, 'tests_count'), style: const TextStyle(fontSize: 12, color: Colors.grey)),
                       ],
                     ),
                   ),
@@ -104,7 +107,7 @@ class ProfileScreen extends StatelessWidget {
                           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 2),
-                        const Text('Umumiy Ball', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                        Text(LocalizationHelper.of(context, 'total_score'), style: const TextStyle(fontSize: 12, color: Colors.grey)),
                       ],
                     ),
                   ),
@@ -118,30 +121,29 @@ class ProfileScreen extends StatelessWidget {
               CustomCard(
                 onTap: () => Navigator.pushNamed(context, AppRoutes.adminDashboard),
                 padding: const EdgeInsets.all(16),
-                backgroundColor: AppColors.primary.withOpacity(0.1),
-                child: const Row(
+                backgroundColor: AppColors.primary.withValues(alpha: 0.1),
+                child: Row(
                   children: [
-                    Icon(Icons.admin_panel_settings, color: AppColors.primary),
-                    SizedBox(width: 16),
+                    const Icon(Icons.admin_panel_settings, color: AppColors.primary),
+                    const SizedBox(width: 16),
                     Expanded(
                       child: Text(
-                        'Admin Panelga O\'tish',
-                        style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
+                        LocalizationHelper.of(context, 'go_to_admin'),
+                        style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary),
                       ),
                     ),
-                    Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.primary),
+                    const Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.primary),
                   ],
                 ),
               ),
               const SizedBox(height: 24),
             ],
 
-            // Results History Title
-            const Align(
+            Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Natijalar Tarixi',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                LocalizationHelper.of(context, 'results_history'),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
             const SizedBox(height: 12),
@@ -151,9 +153,9 @@ class ProfileScreen extends StatelessWidget {
               builder: (context, snapshot) {
                 final results = snapshot.data ?? [];
                 if (results.isEmpty) {
-                  return const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 20),
-                    child: Text('Hozircha topshirilgan testlar yo\'q.'),
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Text(LocalizationHelper.of(context, 'no_tests_taken')),
                   );
                 }
                 return Column(
@@ -173,18 +175,18 @@ class ProfileScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  '${res.correctAnswers}/${res.totalQuestions} to\'g\'ri • ${res.percentage.toInt()}%',
+                                  '${res.correctAnswers}/${res.totalQuestions} ${LocalizationHelper.of(context, 'correct_answers').toLowerCase()} • ${res.percentage.toInt()}%',
                                   style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
                                 ),
                               ],
                             ),
-                            Text(
-                              '+${res.score} ball',
-                              style: const TextStyle(
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
+                                Text(
+                                  '+${res.score} ${LocalizationHelper.of(context, 'ball')}',
+                                  style: const TextStyle(
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
                           ],
                         ),
                       ),
@@ -198,24 +200,24 @@ class ProfileScreen extends StatelessWidget {
             // Settings & Info Options
             CustomCard(
               onTap: () => Navigator.pushNamed(context, AppRoutes.info),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.info_outline),
-                  SizedBox(width: 16),
-                  Expanded(child: Text('Ilova Haqida')),
-                  Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+                  const Icon(Icons.info_outline),
+                  const SizedBox(width: 16),
+                  Expanded(child: Text(LocalizationHelper.of(context, 'about_app'))),
+                  const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
                 ],
               ),
             ),
             const SizedBox(height: 10),
             CustomCard(
               onTap: () => Navigator.pushNamed(context, AppRoutes.contact),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.contact_support_outlined),
-                  SizedBox(width: 16),
-                  Expanded(child: Text('Bog\'lanish & Qo\'llab-quvvatlash')),
-                  Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+                  const Icon(Icons.contact_support_outlined),
+                  const SizedBox(width: 16),
+                  Expanded(child: Text(LocalizationHelper.of(context, 'contact_support'))),
+                  const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
                 ],
               ),
             ),
@@ -235,7 +237,7 @@ class ProfileScreen extends StatelessWidget {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
               icon: const Icon(Icons.logout),
-              label: const Text('Tizimdan Chiqish'),
+              label: Text(LocalizationHelper.of(context, 'logout')),
             ),
           ],
         ),

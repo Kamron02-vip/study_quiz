@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../app/config/app_colors.dart';
+import '../../features/providers/locale_provider.dart';
+import '../utils/localization_helper.dart';
 
 class NoInternetWidget extends StatelessWidget {
   final VoidCallback onRetry;
@@ -8,6 +11,7 @@ class NoInternetWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<LocaleProvider>();
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       padding: const EdgeInsets.all(24),
@@ -18,7 +22,7 @@ class NoInternetWidget extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: AppColors.error.withOpacity(0.1),
+                color: AppColors.error.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -28,16 +32,16 @@ class NoInternetWidget extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Internet aloqasi yo\'q',
-              style: TextStyle(
+            Text(
+              LocalizationHelper.of(context, 'no_internet'),
+              style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 12),
             Text(
-              'Iltimos, internet ulanishingizni tekshiring va qayta urinib ko\'ring.',
+              LocalizationHelper.of(context, 'offline_message'),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 15,
@@ -48,7 +52,7 @@ class NoInternetWidget extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Qayta urinish'),
+              label: Text(LocalizationHelper.of(context, 'retry')),
             ),
           ],
         ),

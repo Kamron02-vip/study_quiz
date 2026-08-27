@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../app/config/app_colors.dart';
 import '../../../app/config/app_routes.dart';
+import '../../../core/utils/localization_helper.dart';
 import '../../../core/widgets/custom_card.dart';
+import '../../providers/locale_provider.dart';
 
 class AdminDashboardScreen extends StatelessWidget {
   const AdminDashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    context.watch<LocaleProvider>();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Admin Panel'),
+        title: Text(LocalizationHelper.of(context, 'admin_panel')),
       ),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -23,19 +27,19 @@ class AdminDashboardScreen extends StatelessWidget {
                 gradient: AppColors.primaryGradient,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.admin_panel_settings, color: Colors.white, size: 40),
-                  SizedBox(width: 16),
+                  const Icon(Icons.admin_panel_settings, color: Colors.white, size: 40),
+                  const SizedBox(width: 16),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Admin Boshqaruv Markazi',
-                        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                        LocalizationHelper.of(context, 'admin_center'),
+                        style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
                       ),
-                      SizedBox(height: 4),
-                      Text(
+                      const SizedBox(height: 4),
+                      const Text(
                         'kamronnm121007@gmail.com',
                         style: TextStyle(color: Colors.white70, fontSize: 13),
                       ),
@@ -46,53 +50,53 @@ class AdminDashboardScreen extends StatelessWidget {
             ),
             const SizedBox(height: 28),
 
-            const Text(
-              'Boshqaruv Bo\'limlari',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              LocalizationHelper.of(context, 'manage_sections'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
 
             CustomCard(
               onTap: () => Navigator.pushNamed(context, AppRoutes.autoQuizGenerator),
-              backgroundColor: AppColors.primary.withOpacity(0.12),
-              child: const ListTile(
-                leading: Icon(Icons.auto_awesome, color: AppColors.primary),
-                title: Text('⚡ Avto Test Generator (AI)'),
-                subtitle: Text('Mavzu nomidan avtomatik 5 ta savol yaratish'),
-                trailing: Icon(Icons.arrow_forward_ios, size: 16),
+              backgroundColor: AppColors.primary.withValues(alpha: 0.12),
+              child: ListTile(
+                leading: const Icon(Icons.auto_awesome, color: AppColors.primary),
+                title: Text('⚡ ${LocalizationHelper.of(context, 'auto_quiz_title')}'),
+                subtitle: Text(LocalizationHelper.of(context, 'admin_auto_quiz_desc')),
+                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               ),
             ),
             const SizedBox(height: 12),
 
             CustomCard(
               onTap: () => Navigator.pushNamed(context, AppRoutes.addQuiz),
-              child: const ListTile(
-                leading: Icon(Icons.add_task, color: AppColors.primary),
-                title: Text('Qo\'lda Test Qo\'shish'),
-                subtitle: Text('Savollar va variantlarni kiritish'),
-                trailing: Icon(Icons.arrow_forward_ios, size: 16),
+              child: ListTile(
+                leading: const Icon(Icons.add_task, color: AppColors.primary),
+                title: Text(LocalizationHelper.of(context, 'admin_manual_quiz')),
+                subtitle: Text(LocalizationHelper.of(context, 'admin_manual_quiz_desc')),
+                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               ),
             ),
             const SizedBox(height: 12),
 
             CustomCard(
               onTap: () => Navigator.pushNamed(context, AppRoutes.manageCategories),
-              child: const ListTile(
-                leading: Icon(Icons.category, color: AppColors.primary),
-                title: Text('Fanlar va Kategoriyalarni Boshqarish'),
-                subtitle: Text('Yangi fan qo\'shish yoki tahrirlash'),
-                trailing: Icon(Icons.arrow_forward_ios, size: 16),
+              child: ListTile(
+                leading: const Icon(Icons.category, color: AppColors.primary),
+                title: Text(LocalizationHelper.of(context, 'admin_manage_categories')),
+                subtitle: Text(LocalizationHelper.of(context, 'admin_manage_categories_desc')),
+                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               ),
             ),
             const SizedBox(height: 12),
 
             CustomCard(
               onTap: () => Navigator.pushNamed(context, AppRoutes.manageCarousel),
-              child: const ListTile(
-                leading: Icon(Icons.view_carousel, color: AppColors.primary),
-                title: Text('Karusel va Bannerlarni Boshqarish'),
-                subtitle: Text('Bosh sahifa slaydlarini almashtirish'),
-                trailing: Icon(Icons.arrow_forward_ios, size: 16),
+              child: ListTile(
+                leading: const Icon(Icons.view_carousel, color: AppColors.primary),
+                title: Text(LocalizationHelper.of(context, 'admin_manage_carousel')),
+                subtitle: Text(LocalizationHelper.of(context, 'admin_manage_carousel_desc')),
+                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               ),
             ),
           ],

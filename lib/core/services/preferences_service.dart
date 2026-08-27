@@ -9,6 +9,7 @@ class PreferencesService {
   static const String _keyUserEmail = 'user_email';
   static const String _keyUserName = 'user_name';
   static const String _keyUserRole = 'user_role';
+  static const String _keyComments = 'comments_data';
 
   final SharedPreferences _prefs;
 
@@ -74,5 +75,11 @@ class PreferencesService {
     await _prefs.setString(_keyUserEmail, '');
     await _prefs.setString(_keyUserName, '');
     await _prefs.setString(_keyUserRole, 'user');
+  }
+
+  // Comments
+  List<String> get comments => _prefs.getStringList(_keyComments) ?? [];
+  Future<void> saveComments(List<String> commentsData) async {
+    await _prefs.setStringList(_keyComments, commentsData);
   }
 }

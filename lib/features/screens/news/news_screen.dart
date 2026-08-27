@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 import '../../../app/config/app_colors.dart';
 import '../../../app/config/app_routes.dart';
 import '../../../core/services/firebase_service.dart';
+import '../../../core/utils/localization_helper.dart';
 import '../../../core/widgets/custom_card.dart';
 import '../../models/news_model.dart';
+import '../../providers/locale_provider.dart';
 
 class NewsScreen extends StatelessWidget {
   const NewsScreen({super.key});
@@ -12,9 +14,10 @@ class NewsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final firebaseService = context.watch<FirebaseService>();
+    context.watch<LocaleProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Yangiliklar va Bloglar')),
+      appBar: AppBar(title: Text(LocalizationHelper.of(context, 'news_and_blogs'))),
       body: FutureBuilder<List<NewsModel>>(
         future: firebaseService.getNews(),
         builder: (context, snapshot) {
@@ -38,7 +41,7 @@ class NewsScreen extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: AppColors.primary.withOpacity(0.1),
+                              color: AppColors.primary.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: const Icon(Icons.newspaper, color: AppColors.primary),

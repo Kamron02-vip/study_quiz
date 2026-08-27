@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../app/config/app_colors.dart';
 import '../../../app/config/app_routes.dart';
+import '../../../core/utils/localization_helper.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/custom_text_field.dart';
+import '../../../core/widgets/fast_language_selector.dart';
 import '../../../core/services/notification_service.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/locale_provider.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -54,8 +57,17 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     final authProvider = context.watch<AuthProvider>();
+    context.watch<LocaleProvider>();
 
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        actions: const [
+          FastLanguageSelector(),
+          SizedBox(width: 8),
+        ],
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
@@ -64,28 +76,27 @@ class _SignInScreenState extends State<SignInScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 32),
                 Center(
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.1),
+                      color: AppColors.primary.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.quiz_rounded, size: 56, color: AppColors.primary),
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Center(
+                Center(
                   child: Text(
-                    'Tizimga Kirish',
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                    LocalizationHelper.of(context, 'sign_in'),
+                    style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Center(
                   child: Text(
-                    'StudyQuiz akkauntingizga kiring',
+                    LocalizationHelper.of(context, 'sign_in_welcome'),
                     style: TextStyle(color: Colors.grey.shade600),
                   ),
                 ),
@@ -93,7 +104,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
                 CustomTextField(
                   controller: _emailController,
-                  label: 'Email manzil',
+                  label: LocalizationHelper.of(context, 'email'),
                   hint: 'kamronnm121007@gmail.com',
                   prefixIcon: Icons.email_outlined,
                   keyboardType: TextInputType.emailAddress,
@@ -103,7 +114,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
                 CustomTextField(
                   controller: _passwordController,
-                  label: 'Parol',
+                  label: LocalizationHelper.of(context, 'password'),
                   hint: '••••••••',
                   prefixIcon: Icons.lock_outline,
                   obscureText: _obscurePassword,
@@ -122,7 +133,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 const SizedBox(height: 32),
 
                 CustomButton(
-                  text: 'Kirish',
+                  text: LocalizationHelper.of(context, 'login_button'),
                   isLoading: authProvider.isLoading,
                   onPressed: _handleSignIn,
                 ),
@@ -133,9 +144,9 @@ class _SignInScreenState extends State<SignInScreen> {
                     onPressed: () {
                       Navigator.pushNamed(context, AppRoutes.signUp);
                     },
-                    child: const Text(
-                      'Hisobingiz yo\'qmi? Ro\'yxatdan o\'ting',
-                      style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.primary),
+                    child: Text(
+                      LocalizationHelper.of(context, 'no_account'),
+                      style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.primary),
                     ),
                   ),
                 ),

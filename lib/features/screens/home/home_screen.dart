@@ -6,7 +6,10 @@ import '../../../core/services/firebase_service.dart';
 import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/skeleton_loader.dart';
 import '../../../core/widgets/fast_language_selector.dart';
+import '../../../core/widgets/comments_section_widget.dart';
+import '../../../core/utils/localization_helper.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/locale_provider.dart';
 import '../../providers/quiz_provider.dart';
 import '../../models/carousel_model.dart';
 import '../../models/category_model.dart';
@@ -28,6 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final authProvider = context.watch<AuthProvider>();
     final firebaseService = context.watch<FirebaseService>();
+    context.watch<LocaleProvider>();
 
     return Scaffold(
       appBar: AppBar(
@@ -35,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Row(
           children: [
             CircleAvatar(
-              backgroundColor: AppColors.primary.withOpacity(0.2),
+              backgroundColor: AppColors.primary.withValues(alpha: 0.2),
               child: Text(
                 authProvider.currentUser?.name.substring(0, 1).toUpperCase() ?? 'U',
                 style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
@@ -46,11 +50,11 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Salom, ${authProvider.currentUser?.name ?? 'Foydalanuvchi'} 👋',
+                  '${LocalizationHelper.of(context, 'greeting')}, ${authProvider.currentUser?.name ?? LocalizationHelper.of(context, 'user_default')} 👋',
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 Text(
-                  'Bugun qaysi fanni tayyorlaymiz?',
+                  LocalizationHelper.of(context, 'study_today'),
                   style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
                 ),
               ],
@@ -93,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const Icon(Icons.search, color: Colors.grey),
                   const SizedBox(width: 12),
                   Text(
-                    'Test yoki fanni qidiring...',
+                    LocalizationHelper.of(context, 'search_placeholder'),
                     style: TextStyle(color: Colors.grey.shade600),
                   ),
                 ],
@@ -106,29 +110,29 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () {
                 Navigator.pushNamed(context, AppRoutes.autoQuizGenerator);
               },
-              backgroundColor: AppColors.primary.withOpacity(0.12),
+              backgroundColor: AppColors.primary.withValues(alpha: 0.12),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.auto_awesome, color: AppColors.primary, size: 24),
-                  SizedBox(width: 12),
+                  const Icon(Icons.auto_awesome, color: AppColors.primary, size: 24),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '⚡ Avto Test Generator (AI)',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.primary),
+                          '⚡ ${LocalizationHelper.of(context, 'auto_quiz_title')}',
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.primary),
                         ),
-                        SizedBox(height: 2),
+                        const SizedBox(height: 2),
                         Text(
-                          'Istalgan mavzuni yozing, generator darhol test yaratadi!',
-                          style: TextStyle(fontSize: 11, color: Colors.grey),
+                          LocalizationHelper.of(context, 'auto_quiz_desc'),
+                          style: const TextStyle(fontSize: 11, color: Colors.grey),
                         ),
                       ],
                     ),
                   ),
-                  Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.primary),
+                  const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.primary),
                 ],
               ),
             ),
@@ -173,9 +177,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                     color: Colors.white24,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
-                                  child: const Text(
-                                    'AKSIYA & YANGILIK',
-                                    style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                                  child: Text(
+                                    LocalizationHelper.of(context, 'carousel_badge'),
+                                    style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                                   ),
                                 ),
                                 const SizedBox(height: 10),
@@ -220,15 +224,15 @@ class _HomeScreenState extends State<HomeScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Fanlar / Kategoriyalar',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                Text(
+                  LocalizationHelper.of(context, 'categories'),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 TextButton(
                   onPressed: () {
                     Navigator.pushNamed(context, AppRoutes.category);
                   },
-                  child: const Text('Barchasi'),
+                  child: Text(LocalizationHelper.of(context, 'all')),
                 ),
               ],
             ),
@@ -290,9 +294,9 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 28),
 
             // Quizzes Section
-            const Text(
-              'Tavsiya etilgan testlar',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              LocalizationHelper.of(context, 'recommended_quizzes'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
 
@@ -323,7 +327,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             Container(
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withOpacity(0.1),
+                                color: AppColors.primary.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: const Icon(Icons.quiz, color: AppColors.primary),
@@ -343,14 +347,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                       const Icon(Icons.timer_outlined, size: 14, color: Colors.grey),
                                       const SizedBox(width: 4),
                                       Text(
-                                        '${quiz.timerMinutes} daqiqa',
+                                        '${quiz.timerMinutes} ${LocalizationHelper.of(context, 'min')}',
                                         style: const TextStyle(fontSize: 12, color: Colors.grey),
                                       ),
                                       const SizedBox(width: 12),
                                       const Icon(Icons.format_list_numbered, size: 14, color: Colors.grey),
                                       const SizedBox(width: 4),
                                       Text(
-                                        '${quiz.questions.length} savol',
+                                        '${quiz.questions.length} ${LocalizationHelper.of(context, 'question')}',
                                         style: const TextStyle(fontSize: 12, color: Colors.grey),
                                       ),
                                     ],
@@ -373,15 +377,15 @@ class _HomeScreenState extends State<HomeScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Yangiliklar va Bloglar',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                Text(
+                  LocalizationHelper.of(context, 'news_and_blogs'),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 TextButton(
                   onPressed: () {
                     Navigator.pushNamed(context, AppRoutes.news);
                   },
-                  child: const Text('Barchasi'),
+                  child: Text(LocalizationHelper.of(context, 'all')),
                 ),
               ],
             ),
@@ -436,6 +440,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
+            const SizedBox(height: 28),
+
+            // Comments & Sharhlar Section
+            const CommentsSectionWidget(),
+            const SizedBox(height: 20),
           ],
         ),
       ),

@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../../../app/config/app_colors.dart';
 import '../../../app/config/app_routes.dart';
 import '../../../core/services/preferences_service.dart';
+import '../../../core/utils/localization_helper.dart';
+import '../../providers/locale_provider.dart';
 
 class IntroScreen extends StatefulWidget {
   const IntroScreen({super.key});
@@ -15,24 +17,6 @@ class _IntroScreenState extends State<IntroScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  final List<Map<String, String>> _pages = [
-    {
-      'title': 'Interaktiv Testlar',
-      'desc': 'O\'z bilimingizni oshirish uchun turli fanlardan eng sara testlarni yeching.',
-      'icon': 'school_rounded',
-    },
-    {
-      'title': 'Natijalarni Kuzatib Boring',
-      'desc': 'Har bir imtihondan so\'ng darajangizni, ballaringizni va to\'g\'ri javoblaringizni ko\'ring.',
-      'icon': 'analytics_rounded',
-    },
-    {
-      'title': 'Admin va Yangiliklar',
-      'desc': 'Eng so\'nggi testlar, yangiliklar va karusel aksiyalaridan xabardor bo\'ling.',
-      'icon': 'campaign_rounded',
-    },
-  ];
-
   Future<void> _finishIntro() async {
     final prefs = context.read<PreferencesService>();
     await prefs.setFirstTimeCompleted();
@@ -42,6 +26,26 @@ class _IntroScreenState extends State<IntroScreen> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<LocaleProvider>();
+
+    final List<Map<String, String>> pages = [
+      {
+        'title': LocalizationHelper.of(context, 'intro_1_title'),
+        'desc': LocalizationHelper.of(context, 'intro_1_desc'),
+        'icon': 'school_rounded',
+      },
+      {
+        'title': LocalizationHelper.of(context, 'intro_2_title'),
+        'desc': LocalizationHelper.of(context, 'intro_2_desc'),
+        'icon': 'analytics_rounded',
+      },
+      {
+        'title': LocalizationHelper.of(context, 'intro_3_title'),
+        'desc': LocalizationHelper.of(context, 'intro_3_desc'),
+        'icon': 'campaign_rounded',
+      },
+    ];
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -53,9 +57,9 @@ class _IntroScreenState extends State<IntroScreen> {
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: _finishIntro,
-                  child: const Text(
-                    'O\'tkazib yuborish',
-                    style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
+                  child: Text(
+                    LocalizationHelper.of(context, 'skip'),
+                    style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -69,9 +73,9 @@ class _IntroScreenState extends State<IntroScreen> {
                     _currentPage = index;
                   });
                 },
-                itemCount: _pages.length,
+                itemCount: pages.length,
                 itemBuilder: (context, index) {
-                  final page = _pages[index];
+                  final page = pages[index];
                   return Padding(
                     padding: const EdgeInsets.all(32.0),
                     child: Column(
@@ -81,7 +85,7 @@ class _IntroScreenState extends State<IntroScreen> {
                           height: 160,
                           width: 160,
                           decoration: BoxDecoration(
-                            color: AppColors.primary.withOpacity(0.1),
+                            color: AppColors.primary.withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
@@ -124,7 +128,7 @@ class _IntroScreenState extends State<IntroScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(
-                      _pages.length,
+                      pages.length,
                       (index) => AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
                         margin: const EdgeInsets.symmetric(horizontal: 4),
@@ -138,10 +142,10 @@ class _IntroScreenState extends State<IntroScreen> {
                     ),
                   ),
                   const SizedBox(height: 32),
-                  _currentPage == _pages.length - 1
+                  _currentPage == pages.length - 1
                       ? ElevatedButton(
                           onPressed: _finishIntro,
-                          child: const Text('Boshlash'),
+                          child: Text(LocalizationHelper.of(context, 'get_started')),
                         )
                       : Row(
                           children: [
@@ -153,7 +157,7 @@ class _IntroScreenState extends State<IntroScreen> {
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(14)),
                                 ),
-                                child: const Text('Skip'),
+                                child: Text(LocalizationHelper.of(context, 'skip')),
                               ),
                             ),
                             const SizedBox(width: 16),
@@ -165,7 +169,7 @@ class _IntroScreenState extends State<IntroScreen> {
                                     curve: Curves.easeIn,
                                   );
                                 },
-                                child: const Text('Keyingisi'),
+                                child: Text(LocalizationHelper.of(context, 'next')),
                               ),
                             ),
                           ],

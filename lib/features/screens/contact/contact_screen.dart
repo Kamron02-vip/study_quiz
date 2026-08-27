@@ -1,23 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../../app/config/app_colors.dart';
+import '../../../core/utils/localization_helper.dart';
 import '../../../core/widgets/custom_card.dart';
+import '../../providers/locale_provider.dart';
 
 class ContactScreen extends StatelessWidget {
   const ContactScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    context.watch<LocaleProvider>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Bog\'lanish')),
+      appBar: AppBar(title: Text(LocalizationHelper.of(context, 'contact'))),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
             CustomCard(
-              child: const ListTile(
-                leading: Icon(Icons.email, color: AppColors.primary),
-                title: Text('Email'),
-                subtitle: Text('kamronnm121007@gmail.com'),
+              child: ListTile(
+                leading: const Icon(Icons.email, color: AppColors.primary),
+                title: const Text('Email'),
+                subtitle: const Text('kamronnm121007@gmail.com'),
               ),
             ),
             const SizedBox(height: 12),
@@ -30,10 +34,10 @@ class ContactScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             CustomCard(
-              child: const ListTile(
-                leading: Icon(Icons.phone, color: AppColors.primary),
-                title: Text('Telefon'),
-                subtitle: Text('+998 90 123 45 67'),
+              child: ListTile(
+                leading: const Icon(Icons.phone, color: AppColors.primary),
+                title: Text(LocalizationHelper.of(context, 'phone')),
+                subtitle: const Text('+998 90 123 45 67'),
               ),
             ),
           ],

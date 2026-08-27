@@ -9,5 +9,7 @@ void main() {
     final prefs = await PreferencesService.getInstance();
     await tester.pumpWidget(StudyQuizApp(prefs: prefs));
     expect(find.text('StudyQuiz'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
   });
 }

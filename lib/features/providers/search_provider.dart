@@ -36,8 +36,10 @@ class SearchProvider extends ChangeNotifier {
     await _prefs.addSearchQuery(_query);
     _searchHistory = _prefs.searchHistory;
 
-    // Show Local Notification
-    NotificationService.showSearchNotification(context, _query);
+    // Show Local Notification safely
+    if (context.mounted) {
+      NotificationService.showSearchNotification(context, _query);
+    }
 
     // Perform Search
     final allQuizzes = await _firebaseService.getQuizzes();

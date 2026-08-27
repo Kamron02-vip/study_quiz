@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../app/config/app_colors.dart';
 import '../../../app/config/app_routes.dart';
+import '../../../core/utils/localization_helper.dart';
 import '../../../core/widgets/custom_button.dart';
 import '../../../core/widgets/custom_card.dart';
 import '../../providers/quiz_provider.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/locale_provider.dart';
 
 class QuizScreen extends StatelessWidget {
   const QuizScreen({super.key});
@@ -14,11 +16,12 @@ class QuizScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final quizProvider = context.watch<QuizProvider>();
     final authProvider = context.watch<AuthProvider>();
+    context.watch<LocaleProvider>();
 
     final quiz = quizProvider.currentQuiz;
     if (quiz == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Test')),
+        appBar: AppBar(title: Text(LocalizationHelper.of(context, 'quiz'))),
         body: const Center(child: Text('Test topilmadi')),
       );
     }
@@ -32,20 +35,24 @@ class QuizScreen extends StatelessWidget {
     final seconds = quizProvider.secondsRemaining % 60;
     final timerString = '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
 
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
         final confirm = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('Testni tark etasizmi?'),
-            content: const Text('Jarayon va natijalar saqlanmaydi.'),
+            title: Text(LocalizationHelper.of(context, 'leave_quiz_title')),
+            content: Text(LocalizationHelper.of(context, 'leave_quiz_desc')),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Yo\'q')),
-              TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Ha')),
+              TextButton(onPressed: () => Navigator.pop(context, false), child: Text(LocalizationHelper.of(context, 'no'))),
+              TextButton(onPressed: () => Navigator.pop(context, true), child: Text(LocalizationHelper.of(context, 'yes'))),
             ],
           ),
         );
-        return confirm ?? false;
+        if (confirm == true && context.mounted) {
+          Navigator.pop(context);
+        }
       },
       child: Scaffold(
         appBar: AppBar(
@@ -55,7 +62,7 @@ class QuizScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               margin: const EdgeInsets.only(right: 16),
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.15),
+                color: AppColors.primary.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
@@ -86,7 +93,7 @@ class QuizScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Savol ${currentIndex + 1} / $totalQuestions',
+                      '${LocalizationHelper.of(context, 'question')} ${currentIndex + 1} / $totalQuestions',
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     Text(
@@ -99,50 +106,52 @@ class QuizScreen extends StatelessWidget {
                 LinearProgressIndicator(
                   value: progress,
                   minHeight: 8,
-                  backgroundColor: Colors.grey.shade300,
+                  backgroundColor: AppColors.primary.withValues(alpha: 0.15),
                   valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 24),
 
-                // Question Card
+                // Question Card & Options List
                 if (currentQuestion != null) ...[
-                  Text(
-                    currentQuestion.questionText,
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, height: 1.3),
+                  CustomCard(
+                    padding: const EdgeInsets.all(20),
+                    child: Text(
+                      currentQuestion.questionText,
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600, height: 1.4),
+                    ),
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 20),
 
-                  // Options
                   Expanded(
                     child: ListView.builder(
                       itemCount: currentQuestion.options.length,
                       itemBuilder: (context, optionIndex) {
                         final isSelected = quizProvider.selectedAnswers[currentIndex] == optionIndex;
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 14.0),
+                          padding: const EdgeInsets.only(bottom: 12.0),
                           child: CustomCard(
                             onTap: () {
                               quizProvider.selectAnswer(currentIndex, optionIndex);
                             },
                             backgroundColor: isSelected
-                                ? AppColors.primary.withOpacity(0.15)
+                                ? AppColors.primary.withValues(alpha: 0.12)
                                 : Theme.of(context).cardColor,
                             child: Row(
                               children: [
                                 Container(
-                                  height: 28,
-                                  width: 28,
+                                  width: 32,
+                                  height: 32,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color: isSelected ? AppColors.primary : Colors.grey.shade300,
+                                    color: isSelected ? AppColors.primary : Colors.grey.withValues(alpha: 0.2),
                                   ),
                                   child: Center(
                                     child: isSelected
                                         ? const Icon(Icons.check, size: 18, color: Colors.white)
                                         : Text(
                                             String.fromCharCode(65 + optionIndex),
-                                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                                            style: const TextStyle(fontWeight: FontWeight.bold),
                                           ),
                                   ),
                                 ),
@@ -174,14 +183,14 @@ class QuizScreen extends StatelessWidget {
                           onPressed: () {
                             quizProvider.previousQuestion();
                           },
-                          child: const Text('Oldingisi'),
+                          child: const Icon(Icons.arrow_back),
                         ),
                       ),
                     if (currentIndex > 0) const SizedBox(width: 16),
                     Expanded(
                       child: currentIndex == totalQuestions - 1
                           ? CustomButton(
-                              text: 'Yakunlash',
+                              text: LocalizationHelper.of(context, 'submit_quiz'),
                               backgroundColor: AppColors.success,
                               onPressed: () async {
                                 final userId = authProvider.currentUser?.uid ?? 'guest';
@@ -191,7 +200,7 @@ class QuizScreen extends StatelessWidget {
                               },
                             )
                           : CustomButton(
-                              text: 'Keyingisi',
+                              text: LocalizationHelper.of(context, 'next'),
                               onPressed: () {
                                 quizProvider.nextQuestion();
                               },

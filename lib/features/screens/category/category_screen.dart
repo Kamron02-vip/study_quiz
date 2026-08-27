@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 import '../../../app/config/app_colors.dart';
 import '../../../app/config/app_routes.dart';
 import '../../../core/services/firebase_service.dart';
+import '../../../core/utils/localization_helper.dart';
 import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/skeleton_loader.dart';
+import '../../providers/locale_provider.dart';
 import '../../providers/quiz_provider.dart';
 import '../../models/category_model.dart';
 import '../../models/quiz_model.dart';
@@ -22,10 +24,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     final firebaseService = context.watch<FirebaseService>();
+    context.watch<LocaleProvider>();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Fanlar va Kategoriyalar'),
+        title: Text(LocalizationHelper.of(context, 'categories')),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -45,7 +48,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   child: Row(
                     children: [
                       FilterChip(
-                        label: const Text('Barchasi'),
+                        label: Text(LocalizationHelper.of(context, 'all')),
                         selected: _selectedCategoryId == null,
                         onSelected: (selected) {
                           setState(() {
@@ -74,7 +77,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 );
               },
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
 
             // Filtered Quizzes List
             Expanded(
@@ -86,8 +89,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   }
                   final quizzes = snapshot.data!;
                   if (quizzes.isEmpty) {
-                    return const Center(
-                      child: Text('Ushbu fanda hozircha testlar mavjud emas.'),
+                    return Center(
+                      child: Text(LocalizationHelper.of(context, 'no_quizzes')),
                     );
                   }
                   return ListView.builder(
@@ -106,7 +109,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                               Container(
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withOpacity(0.1),
+                                  color: AppColors.primary.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: const Icon(Icons.school, color: AppColors.primary),
@@ -122,7 +125,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
-                                      '${quiz.timerMinutes} min • ${quiz.questions.length} savol',
+                                      '${quiz.timerMinutes} min • ${quiz.questions.length} ${LocalizationHelper.of(context, 'question').toLowerCase()}',
                                       style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
                                     ),
                                   ],
@@ -137,7 +140,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                   context.read<QuizProvider>().startQuiz(quiz);
                                   Navigator.pushNamed(context, AppRoutes.quiz);
                                 },
-                                child: const Text('Boshlash', style: TextStyle(fontSize: 12)),
+                                child: Text(LocalizationHelper.of(context, 'start'), style: const TextStyle(fontSize: 12)),
                               ),
                             ],
                           ),
